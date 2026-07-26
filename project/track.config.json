@@ -1,4 +1,5 @@
 {
+  "archetype": "real_road",
   "name": "K10 - San Diego",
   "ui_series": "",
   "_ui_series_doc": "Engine track_folder prefixes the CM display name with ui_series (default 'K10 Colorado'); empty = use the track name as-is (SD names already carry the K10 - San Diego branding).",
