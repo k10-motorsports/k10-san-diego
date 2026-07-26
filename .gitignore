@@ -17,3 +17,7 @@ project_freeway_net/data/*.mtl
 project_freeway_net/data/ground.local.json
 project_freeway_net/data/network_preview.svg
 .engine/
+
+# generated gate/build artifacts — regenerable from config + data
+*.obj
+*.mtl

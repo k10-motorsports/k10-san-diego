@@ -1,0 +1,48 @@
+{
+ "slug": "san_diego_lake_murray",
+ "road_verts": 50921,
+ "grass_verts": 838113,
+ "piers": 0,
+ "wall_verts": 168,
+ "curb_verts": 9868,
+ "A_supports_in_road": 0,
+ "B_terrain_poke": 3,
+ "C_junction_crossings": 0,
+ "D_wall_on_road": 0,
+ "E_wall_floating": 0,
+ "F_curb_not_flush": 17,
+ "F_skirt_off_terrain": 68,
+ "F_side_faces_skipped": 947,
+ "G_prop_floating": 0,
+ "H_ground_above_deck": 1,
+ "I_sidewalk_isolating": 0,
+ "I_samples": [],
+ "worst_ground_cut_m": 0.36,
+ "worst_poke_m": 0.15,
+ "worst_float_m": 0.0,
+ "C_by_kind": {
+  "ramp": 0,
+  "mainline": 0
+ },
+ "samples": {
+  "supports": [],
+  "poke": [
+   [
+    -1437.3,
+    -550.1,
+    0.15
+   ],
+   [
+    -1437.3,
+    -535.1,
+    0.11
+   ],
+   [
+    -1472.5,
+    -665.0,
+    0.11
+   ]
+  ],
+  "crossings": []
+ }
+}
