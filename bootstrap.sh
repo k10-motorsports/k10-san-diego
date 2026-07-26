@@ -4,10 +4,10 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VER="$(tr -d '[:space:]' < "$ROOT/.engine-version")"
-REPO="${ENGINE_REPO:-git@github.com:k10-motorsports/prodrive-ac-builder.git}"
+REPO="${ENGINE_REPO:-git@github.com:k10-motorsports/k10-track-agents.git}"
 if [ ! -d "$ROOT/.engine/.git" ]; then
   git clone --quiet "$REPO" "$ROOT/.engine"
 fi
 git -C "$ROOT/.engine" fetch --quiet --tags origin
 git -C "$ROOT/.engine" checkout --quiet "$VER"
-echo "engine: prodrive-ac-builder @ $VER -> .engine/"
+echo "engine: k10-track-agents @ $VER -> .engine/"
