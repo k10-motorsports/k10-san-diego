@@ -265,6 +265,81 @@ def build(project_dir: str | Path) -> dict:
                           "points_xyz_m": pts, "widths_m": [w] * len(pts)})
         print(f"[extra_lines] {name}: {len(pts)} pts, z {min(z):.1f}..{max(z):.1f} m (elev0 {elev0:.1f}), width {w:.1f} m")
 
+    # ── CONTIGUOUS RUNS, NOT A PER-VERTEX TEST ──────────────────────────────────────────────────
+    # The proximity test above marks each vertex independently ("within 12 m of the divided run"),
+    # so wherever the loop weaves across that threshold, vertices flip in and out ONE AT A TIME and
+    # the width alternates between split_width_m and the full/junction width between neighbours.
+    # Measured on Lake Murray before this: 105 vertex-to-vertex jumps over 1 m, including
+    # 24.0 -> 9.0 across a single 3 m step and 9.0 -> 30.0 across the next. Swept into a ribbon that
+    # is a sawtooth edge, which is exactly what Kevin saw driving College Ave — a divided road that
+    # should simply stay wide.
+    #
+    # So: close short gaps, drop short runs, and TAPER the width at each end instead of stepping it.
+    # A real divided road opens and closes its median over a transition; it does not jump.
+    n_main = len(main_xz)
+    if narrow_idx and n_main:
+        GAP_V, MIN_RUN_V, TAPER_V = 15, 12, 8      # vertices; the loop resamples at ~3 m
+        mark = [i in narrow_idx for i in range(n_main)]
+        # close gaps: a short un-marked stretch between two marked ones is part of the same divided run
+        i = 0
+        while i < n_main:
+            if mark[i]:
+                j = i
+                while j + 1 < n_main and mark[j + 1]:
+                    j += 1
+                k = j + 1
+                while k < n_main and not mark[k] and k - j <= GAP_V:
+                    k += 1
+                if k < n_main and mark[k]:
+                    for f in range(j + 1, k):
+                        mark[f] = True
+                    i = k
+                    continue
+                i = j + 1
+            else:
+                i += 1
+        # drop runs too short to be a real divided section
+        i = 0
+        while i < n_main:
+            if mark[i]:
+                j = i
+                while j + 1 < n_main and mark[j + 1]:
+                    j += 1
+                if j - i + 1 < MIN_RUN_V:
+                    for f in range(i, j + 1):
+                        mark[f] = False
+                i = j + 1
+            else:
+                i += 1
+        narrow_idx = {i for i in range(n_main) if mark[i]}
+        # taper: blend from the vertex's own width down to the split width over TAPER_V vertices
+        widths_main = list(loc.get("widths_m") or [])
+        if len(widths_main) == n_main:
+            tw = float(route.get("split_width_m", 11.0))
+            blend = {}
+            i = 0
+            while i < n_main:
+                if mark[i]:
+                    j = i
+                    while j + 1 < n_main and mark[j + 1]:
+                        j += 1
+                    for f in range(i, j + 1):
+                        d = min(f - i, j - f)                       # vertices from the nearest end
+                        s = min(1.0, (d + 1) / float(TAPER_V))      # 0 at the mouth, 1 inside
+                        blend[f] = widths_main[f] * (1.0 - s) + tw * s
+                    i = j + 1
+                else:
+                    i += 1
+            for f, w in blend.items():
+                widths_main[f] = round(min(widths_main[f], max(w, tw)), 2)
+            loc["widths_m"] = widths_main
+            (data / "centerline.local.json").write_text(json.dumps(loc), encoding="utf-8")
+            _jumps = sum(1 for f in range(len(widths_main) - 1)
+                         if abs(widths_main[f + 1] - widths_main[f]) > 1.0)
+            print(f"[extra_lines] narrowing applied to centerline.local.json widths "
+                  f"({len(narrow_idx)} verts, {TAPER_V}-vertex taper); "
+                  f"width jumps >1 m now {_jumps}")
+
     payload = {"connectors": out_conns}
     if narrow_idx:
         payload["narrow_main"] = {"width_m": float(route.get("split_width_m", 11.0)),
