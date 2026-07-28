@@ -126,8 +126,8 @@
     "scrub_pct": 24
   },
   "ui_description": "K10 - San Diego: a real-world Assetto Corsa track built from OpenStreetMap + USGS 3DEP. Drive the 13.5 km Lake Murray loop around the reservoir (Kevin's childhood neighborhood) \u2014 now with the Del Cerro sub-loop and true per-direction elevations on Navajo & College \u2014 plus the full San Diego central freeway network (I-5 / CA-52 / CA-163 / I-8, every ramp, on real elevated structure) in one map.",
-  "terrain_cell_m": 8.0,
-  "terrain_vertex_budget": 1600000,
-  "corridor_refine_factor": 4,
-  "_terrain_doc": "40 m 3DEP over a 13.5 km suburban loop. Ported off the Blender-first kn5 2026-07-27; the OBJ geometry had never been seated (p95 float 1.644 m, 93.5% of samples) because the blend hid it. Corridor refinement per ledger 0014: 8 m cells, x4 -> 2 m sub-cells."
+  "terrain_cell_m": 3.0,
+  "terrain_vertex_budget": 2600000,
+  "corridor_refine_factor": 6,
+  "_terrain_doc": "4 m cells: the side-street connectors are ~8 m wide and 8 m cells left them lying BETWEEN grid nodes, so the contact pin had no node to raise under one edge - float alternated 0.13/1.70/0.08/0.33 left-edge/right-edge along every connector while the main loop sat at p95 0.040. A cell must be smaller than the road it seats (L3b)."
 }
