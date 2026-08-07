@@ -131,5 +131,7 @@
   "terrain_cell_m": 3.0,
   "terrain_vertex_budget": 2600000,
   "corridor_refine_factor": 6,
-  "_terrain_doc": "4 m cells: the side-street connectors are ~8 m wide and 8 m cells left them lying BETWEEN grid nodes, so the contact pin had no node to raise under one edge - float alternated 0.13/1.70/0.08/0.33 left-edge/right-edge along every connector while the main loop sat at p95 0.040. A cell must be smaller than the road it seats (L3b)."
+  "_terrain_doc": "4 m cells: the side-street connectors are ~8 m wide and 8 m cells left them lying BETWEEN grid nodes, so the contact pin had no node to raise under one edge - float alternated 0.13/1.70/0.08/0.33 left-edge/right-edge along every connector while the main loop sat at p95 0.040. A cell must be smaller than the road it seats (L3b).",
+  "start_arc_m": 3467,
+  "_start_note": "Kevin 2026-08-07: start on Alvarado toward College (0026). Station 3,467 in the shared index space (verified via street segments + frame-flip geometry; the labels array indexes a different line — do not use it)"
 }
