@@ -101,7 +101,9 @@
       "golden_hour",
       "noon",
       "morning"
-    ]
+    ],
+    "grassfx": true,
+    "_grassfx_note": "loop only: 2 grass tiles, TDR-safe; the freeway network stays opt-out"
   },
   "terrain": {
     "_doc": "Lessons carried over from the prior build. Roads and kerbs stay TIGHT to their real sampled elevation. The grass terrain is clamped so the raw DEM's Cowles-area peaks can't tower over a neighborhood loop where there are none.",
@@ -125,7 +127,7 @@
     "tree_pct": 38,
     "scrub_pct": 24
   },
-  "ui_description": "K10 - San Diego: a real-world Assetto Corsa track built from OpenStreetMap + USGS 3DEP. Drive the 13.5 km Lake Murray loop around the reservoir (Kevin's childhood neighborhood) \u2014 now with the Del Cerro sub-loop and true per-direction elevations on Navajo & College \u2014 plus the full San Diego central freeway network (I-5 / CA-52 / CA-163 / I-8, every ramp, on real elevated structure) in one map.",
+  "ui_description": "K10 - San Diego: a real-world Assetto Corsa track built from OpenStreetMap + USGS 3DEP. Drive the 13.5 km Lake Murray loop around the reservoir (Kevin's childhood neighborhood) — now with the Del Cerro sub-loop and true per-direction elevations on Navajo & College — plus the full San Diego central freeway network (I-5 / CA-52 / CA-163 / I-8, every ramp, on real elevated structure) in one map.",
   "terrain_cell_m": 3.0,
   "terrain_vertex_budget": 2600000,
   "corridor_refine_factor": 6,
